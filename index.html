@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Productivity Dashboard</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <main class="dashboard">
+      <img
+        class="dashboard-bg"
+        src="https://images.unsplash.com/photo-1689871176637-3421f13f4e6c?q=80&w=538&auto=format&fit=crop"
+        alt="Dashboard background"
+      />
+
+      <div class="dashboard-content-container">
+        <header>
+          <h3 class="greetings">
+            Good Evening, <span class="greeted-user">User</span> 😊
+          </h3>
+
+          <div class="app-actions">
+            <button
+              type="button"
+              class="profile-name-btn"
+              id="profile-name-btn"
+              title="Edit Name"
+              aria-label="Edit your name"
+            >
+              <i class="ri-user-4-line"></i>
+            </button>
+
+            <hr />
+
+            <button
+              type="button"
+              class="theme-toggle-btn"
+              id="theme-toggle-btn"
+              title="Switch Theme"
+              aria-label="Switch Theme"
+            >
+              <i class="ri-sun-line"></i>
+            </button>
+          </div>
+        </header>
+
+        <dialog class="profile-name-dialog" id="profile-name-dialog">
+          <form id="profile-name-form">
+            <h2 id="profile-dialog-title">Welcome!</h2>
+
+            <p id="profile-dialog-description">
+              Enter your name to personalize your dashboard.
+            </p>
+
+            <div class="profile-input-group">
+              <label for="profile-name-input">Your Name</label>
+
+              <input
+                type="text"
+                id="profile-name-input"
+                placeholder="Enter your name"
+                maxlength="40"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <button type="submit" class="profile-save-btn">Save Name</button>
+          </form>
+        </dialog>
+
+        <section class="time-weather">
+          <div class="time-container">
+            <div class="actual-time-date">
+              <div class="time">
+                <h1 id="current-time">09:18</h1>
+                <span id="current-period">PM</span>
+              </div>
+
+              <span class="date" id="current-date"> Thursday, 7 August </span>
+            </div>
+          </div>
+          <div class="weather-container">
+            <div class="weather-icon">
+              <i class="ri-moon-clear-fill" id="weather-icon"></i>
+            </div>
+
+            <div class="weather-info">
+              <h2 class="temperature" id="weather-temperature">--°C</h2>
+
+              <span class="weather-condition" id="weather-condition">
+                Loading weather...
+              </span>
+
+              <span class="weather-location" id="weather-location">
+                <i class="ri-map-pin-line"></i>
+                Detecting location...
+              </span>
+
+              <div class="weather-details" id="weather-details">
+                <span id="weather-precipitation"> Precipitation: -- </span>
+
+                <span id="weather-humidity"> Humidity: -- </span>
+
+                <span id="weather-wind"> Wind: -- </span>
+              </div>
+
+              <form class="weather-location-form" id="weather-location-form">
+                <input
+                  type="text"
+                  id="weather-location-input"
+                  placeholder="Enter city name"
+                  autocomplete="off"
+                />
+
+                <button type="submit" aria-label="Search weather">
+                  <i class="ri-search-line"></i>
+                </button>
+              </form>
+
+              <span class="weather-loading" id="weather-loading" hidden>
+                Fetching weather...
+              </span>
+
+              <span
+                class="weather-error"
+                id="weather-error"
+                role="alert"
+                hidden
+              >
+                Unable to fetch weather.
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section class="features-container">
+          <div class="feature-card to-do-feature-card">
+            <div class="feature-card-head">
+              <h3>To Do List</h3>
+
+              <button title="View All Tasks">
+                <i class="ri-arrow-right-up-line"></i>
+              </button>
+            </div>
+
+            <div class="todo-summary">
+              <span>
+                <i class="ri-list-check-2"></i>
+                0 Tasks
+              </span>
+
+              <span class="todo-pending">0 Pending</span>
+            </div>
+
+            <div class="feature-items-highlight"></div>
+          </div>
+          <div class="feature-card daily-planner-feature-card">
+            <div class="feature-card-head">
+              <h3>Daily Planner</h3>
+
+              <button title="View Full Planner">
+                <i class="ri-arrow-right-up-line"></i>
+              </button>
+            </div>
+
+            <div class="planner-summary">
+              <span>
+                <i class="ri-calendar-check-line"></i>
+                Today's Schedule
+              </span>
+
+              <span>0 Plans</span>
+            </div>
+
+            <div class="feature-items-highlight"></div>
+          </div>
+          <div class="feature-card motivation-quote-feature-card">
+            <div class="feature-card-head">
+              <h3>Daily Motivation</h3>
+
+              <button title="New Quote" id="motivation-dash-card-refresh-btn">
+                <i class="ri-refresh-line"></i>
+              </button>
+            </div>
+
+            <div class="quote-content">
+              <i class="ri-double-quotes-l quote-icon"></i>
+
+              <p class="quote-text">
+                Great things are done by a series of small things brought
+                together.
+              </p>
+
+              <div class="quote-footer">
+                <span class="quote-author">— Vincent van Gogh</span>
+                <span class="quote-tag">Daily Inspiration</span>
+              </div>
+            </div>
+          </div>
+          <div class="feature-card pomodoro-feature-card">
+            <div class="feature-card-head">
+              <h3>Pomodoro Timer</h3>
+
+              <button title="Open Timer">
+                <i class="ri-arrow-right-s-line"></i>
+              </button>
+            </div>
+
+            <div class="pomodoro-content">
+              <div class="pomodoro-session">
+                <i class="ri-focus-3-line"></i>
+                <span>Focus Session</span>
+              </div>
+
+              <div class="pomodoro-timer">
+                <h1>25:00</h1>
+              </div>
+
+              <div class="pomodoro-progress">
+                <div class="pomodoro-progress-bar"></div>
+              </div>
+
+              <div class="pomodoro-controls">
+                <button class="pomodoro-start-btn">
+                  <i class="ri-play-fill"></i>
+                  Start
+                </button>
+
+                <button class="pomodoro-reset-btn" title="Reset Timer">
+                  <i class="ri-refresh-line"></i>
+                </button>
+              </div>
+
+              <p class="pomodoro-message">Stay focused. You've got this!</p>
+            </div>
+          </div>
+          <div class="feature-card daily-goals-feature-card">
+            <div class="feature-card-head">
+              <h3>Daily Goals</h3>
+
+              <button title="Open Goals">
+                <i class="ri-arrow-right-s-line"></i>
+              </button>
+            </div>
+
+            <div class="goals-content">
+              <div class="goals-progress-info">
+                <div>
+                  <h2 class="goals-completed">0 <span>/ 0</span></h2>
+
+                  <p>Goals Completed</p>
+                </div>
+
+                <div class="goals-percentage">0%</div>
+              </div>
+
+              <div class="goals-progress">
+                <div class="goals-progress-bar"></div>
+              </div>
+
+              <div class="goals-list"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="todo-page">
+        <div class="todo-page-header">
+          <button class="todo-back-btn">
+            <i class="ri-arrow-left-line"></i>
+            <span>Back to Dashboard</span>
+          </button>
+        </div>
+
+        <div class="todo-page-intro">
+          <div>
+            <span class="todo-eyebrow">YOUR PRODUCTIVITY SPACE</span>
+            <h1>My Tasks<span>.</span></h1>
+            <p>Organize your day, focus on what matters.</p>
+          </div>
+
+          <div class="todo-date">
+            <i class="ri-calendar-line"></i>
+            <span>Saturday, December 12</span>
+          </div>
+        </div>
+
+        <div class="todo-stats">
+          <div class="todo-stat-card">
+            <div class="todo-stat-icon">
+              <i class="ri-task-line"></i>
+            </div>
+
+            <div>
+              <h2>00</h2>
+              <p>Total Tasks</p>
+            </div>
+          </div>
+
+          <div class="todo-stat-card">
+            <div class="todo-stat-icon pending-icon">
+              <i class="ri-time-line"></i>
+            </div>
+
+            <div>
+              <h2>00</h2>
+              <p>Pending</p>
+            </div>
+          </div>
+
+          <div class="todo-stat-card">
+            <div class="todo-stat-icon completed-icon">
+              <i class="ri-checkbox-circle-line"></i>
+            </div>
+
+            <div>
+              <h2>00</h2>
+              <p>Completed</p>
+            </div>
+          </div>
+
+          <div class="todo-stat-card">
+            <div class="todo-stat-icon important-icon">
+              <i class="ri-star-line"></i>
+            </div>
+
+            <div>
+              <h2>00</h2>
+              <p>Important</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="todo-main-content">
+          <div class="todo-list-section">
+            <div class="todo-toolbar">
+              <div class="todo-filters">
+                <button class="active">All Tasks</button>
+                <button>Pending</button>
+                <button>Completed</button>
+                <button>Important</button>
+              </div>
+
+              <button class="todo-sort-btn">
+                <i class="ri-sort-desc"></i>
+                Sort
+              </button>
+            </div>
+
+            <div class="todo-add-task">
+              <div class="todo-add-input">
+                <i class="ri-add-line"></i>
+                <input type="text" placeholder="Add a new task..." />
+              </div>
+
+              <button class="todo-add-btn">
+                Add Task
+                <i class="ri-arrow-right-line"></i>
+              </button>
+            </div>
+
+            <div class="todo-task-list">
+              <div class="todo-list-heading">
+                <h3>Today's Tasks</h3>
+                <span>0 tasks remaining</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="todo-sidebar">
+            <div class="todo-sidebar-card">
+              <h3>Daily Progress</h3>
+
+              <div class="todo-progress-circle">
+                <div class="todo-progress-inner">
+                  <h2>0%</h2>
+                  <span>Completed</span>
+                </div>
+              </div>
+
+              <p class="todo-progress-caption">
+                You've completed 0 out of 0 tasks today.
+              </p>
+            </div>
+
+            <div class="todo-sidebar-card">
+              <h3>Quick Overview</h3>
+
+              <div class="todo-overview-item">
+                <span>
+                  <i class="ri-inbox-line"></i>
+                  All Tasks
+                </span>
+                <strong>00</strong>
+              </div>
+
+              <div class="todo-overview-item">
+                <span>
+                  <i class="ri-time-line"></i>
+                  Pending
+                </span>
+                <strong>00</strong>
+              </div>
+
+              <div class="todo-overview-item">
+                <span>
+                  <i class="ri-star-line"></i>
+                  Important
+                </span>
+                <strong>00</strong>
+              </div>
+
+              <div class="todo-overview-item">
+                <span>
+                  <i class="ri-checkbox-circle-line"></i>
+                  Completed
+                </span>
+                <strong>00</strong>
+              </div>
+            </div>
+
+            <div class="todo-sidebar-card todo-tip-card">
+              <i class="ri-lightbulb-flash-line"></i>
+
+              <h3>Stay Focused</h3>
+
+              <p>
+                Small progress every day adds up to big results. Keep moving
+                forward!
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="planner-page">
+        <div class="planner-page-header">
+          <button type="button" class="planner-back-btn">
+            <i class="ri-arrow-left-line"></i>
+            <span>Back to Dashboard</span>
+          </button>
+        </div>
+
+        <div class="planner-page-intro">
+          <div>
+            <span class="planner-eyebrow">PLAN YOUR DAY</span>
+            <h1>Daily Planner<span>.</span></h1>
+            <p>Make every hour count. Plan your day with purpose.</p>
+          </div>
+        </div>
+
+        <div class="planner-main-content">
+          <div class="planner-schedule-section">
+            <div class="planner-schedule-toolbar">
+              <div>
+                <h3>Today's Schedule</h3>
+                <p>Your timeline for the day</p>
+              </div>
+            </div>
+
+            <div class="planner-add-plan">
+              <div class="planner-add-icon">
+                <i class="ri-add-line"></i>
+              </div>
+
+              <div class="planner-add-info">
+                <h4>Plan something new</h4>
+                <p>Add a task or activity to your schedule.</p>
+              </div>
+
+              <form class="planner-add-form" id="planner-form">
+                <div class="planner-input-group">
+                  <label for="planner-time-input">Time Slot</label>
+
+                  <select id="planner-time-input" required>
+                    <option value="">Select time</option>
+                    <option value="00:00">12:00 AM</option>
+                    <option value="01:00">01:00 AM</option>
+                    <option value="02:00">02:00 AM</option>
+                    <option value="03:00">03:00 AM</option>
+                    <option value="04:00">04:00 AM</option>
+                    <option value="05:00">05:00 AM</option>
+                    <option value="06:00">06:00 AM</option>
+                    <option value="07:00">07:00 AM</option>
+                    <option value="08:00">08:00 AM</option>
+                    <option value="09:00">09:00 AM</option>
+                    <option value="10:00">10:00 AM</option>
+                    <option value="11:00">11:00 AM</option>
+                    <option value="12:00">12:00 PM</option>
+                    <option value="13:00">01:00 PM</option>
+                    <option value="14:00">02:00 PM</option>
+                    <option value="15:00">03:00 PM</option>
+                    <option value="16:00">04:00 PM</option>
+                    <option value="17:00">05:00 PM</option>
+                    <option value="18:00">06:00 PM</option>
+                    <option value="19:00">07:00 PM</option>
+                    <option value="20:00">08:00 PM</option>
+                    <option value="21:00">09:00 PM</option>
+                    <option value="22:00">10:00 PM</option>
+                    <option value="23:00">11:00 PM</option>
+                  </select>
+                </div>
+
+                <div class="planner-input-group">
+                  <label for="planner-note-input">Your Plan</label>
+
+                  <input
+                    type="text"
+                    id="planner-note-input"
+                    placeholder="What do you want to do?"
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+
+                <button type="submit" class="planner-add-btn">
+                  <i class="ri-add-line"></i>
+                  <span>Add Plan</span>
+                </button>
+              </form>
+            </div>
+
+            <div class="planner-timeline-section">
+              <div class="planner-timeline-heading">
+                <div>
+                  <h3>Schedule Timeline</h3>
+                  <p>Your hourly plans</p>
+                </div>
+              </div>
+
+              <div class="planner-timeline" id="planner-timeline"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="motivation-page">
+        <div class="motivation-header">
+          <button type="button" class="motivation-back-btn">
+            <i class="ri-arrow-left-line"></i>
+            <span>Back to Dashboard</span>
+          </button>
+        </div>
+
+        <div class="motivation-intro">
+          <div>
+            <span class="motivation-eyebrow">
+              <i class="ri-sparkling-2-line"></i>
+              A LITTLE INSPIRATION
+            </span>
+
+            <h1>Daily Motivation<span>.</span></h1>
+
+            <p>Feed your mind with positivity and keep moving forward.</p>
+          </div>
+        </div>
+
+        <div class="motivation-main">
+          <div class="motivation-featured-card">
+            <div class="motivation-card-top">
+              <span class="motivation-today-label">
+                <i class="ri-sun-line"></i>
+                DAILY INSPIRATION
+              </span>
+            </div>
+
+            <div class="motivation-quote-content">
+              <i class="ri-double-quotes-l motivation-quote-icon"></i>
+
+              <h2 id="motivation-quote-text">
+                Your inspirational quote will appear here.
+              </h2>
+
+              <div class="motivation-author">
+                <div class="motivation-author-line"></div>
+
+                <div>
+                  <h3 id="motivation-quote-author">Author</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="motivation-card-bottom">
+              <button
+                type="button"
+                class="motivation-new-btn"
+                id="motivation-new-btn"
+              >
+                <i class="ri-refresh-line"></i>
+                <span>New Quote</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="motivation-loading" id="motivation-loading" hidden>
+            <i class="ri-loader-4-line"></i>
+            <span>Fetching a new quote...</span>
+          </div>
+
+          <div
+            class="motivation-error"
+            id="motivation-error"
+            role="alert"
+            hidden
+          >
+            <i class="ri-error-warning-line"></i>
+            <span>Unable to fetch a quote. Please try again.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="pomodoro-page">
+        <div class="pomodoro-header">
+          <button type="button" class="pomodoro-back-btn">
+            <i class="ri-arrow-left-line"></i>
+            <span>Back to Dashboard</span>
+          </button>
+        </div>
+
+        <div class="pomodoro-intro">
+          <div>
+            <span class="pomodoro-eyebrow">
+              <i class="ri-focus-3-line"></i>
+              DEEP WORK SESSION
+            </span>
+
+            <h1>Pomodoro Timer</h1>
+
+            <p>Stay focused, take breaks, and make every minute count.</p>
+          </div>
+        </div>
+
+        <div class="pomodoro-main">
+          <div class="pomodoro-timer-card">
+            <div class="pomodoro-mode-tabs">
+              <button
+                type="button"
+                class="pomodoro-mode-btn active"
+                data-mode="Focus"
+              >
+                <i class="ri-focus-3-line"></i>
+                Focus
+              </button>
+
+              <button
+                type="button"
+                class="pomodoro-mode-btn"
+                data-mode="Short Break"
+              >
+                <i class="ri-cup-line"></i>
+                Short Break
+              </button>
+
+              <button
+                type="button"
+                class="pomodoro-mode-btn"
+                data-mode="Long Break"
+              >
+                <i class="ri-restaurant-line"></i>
+                Long Break
+              </button>
+            </div>
+
+            <div class="pomodoro-timer-area">
+              <div class="pomodoro-timer-ring">
+                <div class="pomodoro-timer-inner">
+                  <span class="pomodoro-timer-status"> WORK SESSION </span>
+
+                  <h2>25:00</h2>
+                </div>
+              </div>
+            </div>
+
+            <div class="pomodoro-timer-controls">
+              <button
+                type="button"
+                class="pomodoro-reset-btn"
+                aria-label="Reset timer"
+              >
+                <i class="ri-restart-line"></i>
+              </button>
+
+              <button type="button" class="pomodoro-start-btn">
+                <i class="ri-play-fill"></i>
+                Start Focus
+              </button>
+            </div>
+
+            <p class="pomodoro-message" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="goals-page">
+        <div class="goals-page-header">
+          <button class="goals-back-btn" type="button">
+            <i class="ri-arrow-left-line"></i>
+            <span>Back to Dashboard</span>
+          </button>
+        </div>
+
+        <div class="goals-page-intro">
+          <div>
+            <span class="goals-eyebrow">YOUR DAILY TARGETS</span>
+            <h1>Daily Goals<span>.</span></h1>
+            <p>Set your goals, stay consistent, and make today count.</p>
+          </div>
+        </div>
+
+        <div class="goals-content">
+          <div class="goals-progress-card">
+            <div class="goals-progress-top">
+              <div>
+                <span class="goals-section-label">YOUR PROGRESS</span>
+                <h2>Daily Progress</h2>
+              </div>
+
+              <div class="goals-progress-count">
+                <span id="goals-completed-count">0</span>
+                <span class="goals-count-divider">/</span>
+                <span id="goals-total-count">0</span>
+              </div>
+            </div>
+
+            <div class="goals-progress-track">
+              <div
+                class="goals-progress-fill"
+                id="goals-progress-fill"
+                style="width: 0%"
+              ></div>
+            </div>
+
+            <p class="goals-progress-text" id="goals-progress-text">
+              0 of 0 goals completed
+            </p>
+          </div>
+
+          <div class="goals-add-section">
+            <div class="goals-section-heading">
+              <div>
+                <span class="goals-section-label">PLAN YOUR DAY</span>
+                <h2>Add a New Goal</h2>
+              </div>
+            </div>
+
+            <form class="goals-input-form" id="goals-form">
+              <div class="goals-input-wrapper">
+                <i class="ri-add-circle-line"></i>
+
+                <input
+                  type="text"
+                  id="goals-input"
+                  placeholder="What do you want to accomplish today?"
+                  autocomplete="off"
+                  aria-label="Enter a new goal"
+                />
+              </div>
+
+              <button type="submit" class="goals-add-btn">
+                <i class="ri-add-line"></i>
+                <span>Add Goal</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="goals-list-section">
+            <div class="goals-list-heading">
+              <div>
+                <span class="goals-section-label">YOUR CHECKLIST</span>
+                <h2>Today's Goals</h2>
+              </div>
+
+              <span class="goals-list-total" id="goals-list-total">
+                0 Goals
+              </span>
+            </div>
+
+            <div class="goals-list" id="goals-list">
+              <div class="goals-empty-state" id="goals-empty-state">
+                <div class="goals-empty-icon">
+                  <i class="ri-flag-2-line"></i>
+                </div>
+
+                <h3>No goals added yet</h3>
+                <p>Add your first goal and start making progress.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="newJs.js"></script>
+  </body>
+</html>
